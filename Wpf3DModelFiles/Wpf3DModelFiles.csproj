@@ -27,7 +27,7 @@
 
 	<PropertyGroup>
 		<MajorVersion Condition=" '$(MajorVersion)' == '' ">1</MajorVersion>
-		<MinorVersion Condition=" '$(MinorVersion)' == '' ">0</MinorVersion>
+		<MinorVersion Condition=" '$(MinorVersion)' == '' ">1</MinorVersion>
 		<PatchVersion Condition=" '$(PatchVersion)' == '' ">0</PatchVersion>
 
 		<BuildTimestamp>$([System.DateTime]::Now.DayOfYear.ToString().PadLeft(3,'0'))</BuildTimestamp>
@@ -49,16 +49,32 @@
 			<Pack>True</Pack>
 			<PackagePath>\</PackagePath>
 		</None>
-	</ItemGroup>	
+	</ItemGroup>
 
 	<ItemGroup>
-		<Compile Remove="Ascii.cs" />
-		<Compile Remove="Binary.cs" />
-		<Compile Include="Ascii.cs">
+		<Compile Remove="STLFile.Ascii.cs" />
+		<Compile Remove="STLFile.Binary.cs" />
+		<Compile Remove="3MFFile.Archive.cs" />
+		<Compile Remove="3MFFile.Read.cs" />
+		<Compile Remove="3MFFile.Write.cs" />
+		
+		
+		<Compile Include="STLFile.Ascii.cs">
 			<DependentUpon>STLFile.cs</DependentUpon>
 		</Compile>
-		<Compile Include="Binary.cs">
+		<Compile Include="STLFile.Binary.cs">
 			<DependentUpon>STLFile.cs</DependentUpon>
+		</Compile>		
+		
+		
+		<Compile Include="3MFFile.Archive.cs">
+			<DependentUpon>3MFFile.cs</DependentUpon>
+		</Compile>
+		<Compile Include="3MFFile.Read.cs">
+			<DependentUpon>3MFFile.cs</DependentUpon>
+		</Compile>
+		<Compile Include="3MFFile.Write.cs">
+			<DependentUpon>3MFFile.cs</DependentUpon>
 		</Compile>
 	</ItemGroup>
 

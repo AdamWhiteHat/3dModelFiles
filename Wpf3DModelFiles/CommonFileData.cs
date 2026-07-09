@@ -26,7 +26,7 @@ namespace Wpf3DModelFiles
         public string MaterialFilePath { get; set; } = string.Empty;
 
         private AutoCounter _indexCounter = null;
-        private  Dictionary<Point3D, int> _positionDictionary = null;
+        private Dictionary<Point3D, int> _positionDictionary = null;
 
         public CommonFileData()
         {
@@ -36,7 +36,7 @@ namespace Wpf3DModelFiles
             TriangleIndices = new Int32Collection();
             TextureCoordinates = new PointCollection();
             Transform = Matrix3D.Identity;
-            MaterialColor = Colors.DarkSlateGray;
+            MaterialColor = Colors.LightGray;
             _indexCounter = new AutoCounter();
             _positionDictionary = new Dictionary<Point3D, int>();
         }
@@ -163,7 +163,7 @@ namespace Wpf3DModelFiles
             return result;
         }
 
-        private static Color? ExtractMaterialColor(Material material)
+        public static Color? ExtractMaterialColor(Material material)
         {
             if (material != null)
             {
@@ -188,7 +188,7 @@ namespace Wpf3DModelFiles
                 MaterialGroup materialGroup = material as MaterialGroup;
                 if (materialGroup != null)
                 {
-                    foreach (Material mat in materialGroup.Children)
+                    foreach (Material mat in materialGroup.Children.Reverse())
                     {
                         Color? color = ExtractMaterialColor(mat);
                         if (color.HasValue)
@@ -263,7 +263,20 @@ namespace Wpf3DModelFiles
             return new GeometryModel3D()
             {
                 Geometry = ToMeshGeometry3D(),
-                Transform = new MatrixTransform3D(Transform)
+                Transform = new MatrixTransform3D(Transform),
+                Material = GetMaterialFromColor(MaterialColor)
+            };
+        }
+
+        private static Material GetMaterialFromColor(Color color)
+        {
+            return new MaterialGroup()
+            {
+                Children = new MaterialCollection()
+                {
+                    new DiffuseMaterial(Brushes.Black),
+                    new EmissiveMaterial(new SolidColorBrush(color))
+                }
             };
         }
 
