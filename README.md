@@ -9,6 +9,7 @@ Here, this diagram should explain it:
 The key trick here is the class `CommonFileData`, a common intermediate representation of a 3D model. `CommonFileData` can freely convert to and from a:
 - .3MF file
 - .STL file
+- .SVG file
 - MeshGeometry3D
 - GeometryModel3D
 - List&lt;Triangle3D&gt;
